@@ -1,5 +1,3 @@
-const backendBaseUrl = import.meta.env.VITE_BACKEND_API_BASE_URL ?? "http://localhost:8080";
-
 export interface AvailabilityResponse {
   available: boolean;
 }
@@ -16,9 +14,9 @@ export interface RatingResponse {
 async function getJson<T>(path: string): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${backendBaseUrl}${path}`);
+    response = await fetch(`/api/backend${path}`);
   } catch {
-    throw new Error("백엔드에 연결하지 못했어요. 서버 실행 주소와 CORS 설정을 확인해 주세요.");
+    throw new Error("백엔드에 연결하지 못했어요. 서버 실행 주소를 확인해 주세요.");
   }
 
   if (!response.ok) {

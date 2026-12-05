@@ -1,75 +1,41 @@
-# React + TypeScript + Vite
+# UMCine
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+UMCine 프론트엔드입니다. Next.js App Router와 React, TanStack Query를 사용합니다.
 
-Currently, two official plugins are available:
+## 실행하기
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. 의존성을 설치합니다.
 
-## React Compiler
+   ```bash
+   pnpm install
+   ```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. 프로젝트 루트에 `.env.local`을 만들고 `.env.example`의 환경 변수 이름에 값을 설정합니다. TMDB 토큰과 백엔드 주소는 서버에서만 사용하므로 `TMDB_ACCESS_TOKEN`, `BACKEND_API_BASE_URL`처럼 `NEXT_PUBLIC_`이 없는 이름으로 설정합니다.
 
-## Expanding the ESLint configuration
+3. 개발 서버를 실행합니다.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+   ```bash
+   pnpm dev
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 주요 경로
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- `/`: 인기 영화 목록
+- `/search?query=검색어`: 영화 검색
+- `/movies/{movieId}`: 영화 상세와 평점
+- `/login`, `/signup`: 로그인과 회원가입
+- `/profile`, `/profile/edit`: 로그인 후 내 정보와 수정
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Next.js 실습 예제
 
-```
+- `/new`: 정적 페이지와 페이지별 metadata
+- `/1`, `/2`: 동적 경로와 Server Component의 할 일 조회
+- `/examples/client-boundary`: Server Component 안에서 Client Component 버튼 사용
+- `/media`: `next/image`와 `img` 비교, Geist 폰트 적용
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 스크립트
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- `pnpm dev`: 개발 서버
+- `pnpm build`: 프로덕션 빌드
+- `pnpm start`: 프로덕션 서버
+- `pnpm lint`: ESLint 검사
